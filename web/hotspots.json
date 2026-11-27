@@ -1,0 +1,529 @@
+[
+ {
+  "n": 1,
+  "node": "LGT_01_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Center back - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   2.849,
+   3.0,
+   -3.243
+  ],
+  "lightpos": [
+   2.849,
+   2.75,
+   -3.243
+  ],
+  "lightdir": [
+   0.0,
+   -0.873,
+   0.487
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_01"
+ },
+ {
+  "n": 2,
+  "node": "LGT_02_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Left middle - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   0.898,
+   2.9,
+   -2.858
+  ],
+  "lightpos": [
+   0.898,
+   2.65,
+   -2.858
+  ],
+  "lightdir": [
+   0.419,
+   -0.857,
+   0.301
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_02"
+ },
+ {
+  "n": 3,
+  "node": "LGT_03_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Right middle - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   5.037,
+   2.9,
+   -2.858
+  ],
+  "lightpos": [
+   5.037,
+   2.65,
+   -2.858
+  ],
+  "lightdir": [
+   -0.408,
+   -0.861,
+   0.302
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_03"
+ },
+ {
+  "n": 4,
+  "node": "LGT_04_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Left middle - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   0.834,
+   2.9,
+   -2.152
+  ],
+  "lightpos": [
+   0.834,
+   2.65,
+   -2.152
+  ],
+  "lightdir": [
+   0.446,
+   -0.885,
+   0.136
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_04"
+ },
+ {
+  "n": 5,
+  "node": "LGT_05_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Right middle - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   5.037,
+   2.9,
+   -2.152
+  ],
+  "lightpos": [
+   5.037,
+   2.65,
+   -2.152
+  ],
+  "lightdir": [
+   -0.424,
+   -0.895,
+   0.138
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_05"
+ },
+ {
+  "n": 6,
+  "node": "LGT_06_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Left middle - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   0.834,
+   2.9,
+   -1.254
+  ],
+  "lightpos": [
+   0.834,
+   2.65,
+   -1.254
+  ],
+  "lightdir": [
+   0.448,
+   -0.89,
+   -0.086
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_06"
+ },
+ {
+  "n": 7,
+  "node": "LGT_07_Amaran_60x",
+  "model": "Amaran 60x",
+  "key": "60x",
+  "name": "Amaran 60x",
+  "description": "Ultra-compact 65 W bi-color point-source light with a Bowens mount (2,700-6,500 K, CRI 96+, TLCI 97+, about 6,000 lm). Here it is used with a grid softbox as a key and side light.",
+  "role": "Right middle - Key / side light",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/products/amaranCOB60xS-4.png?v=1710517405",
+  "photo_credit": "Photo: amaran COB 60x S (current version), amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-cob-60x-s",
+  "note": "The studio unit may be the earlier COB 60x; the S version is shown.",
+  "pos": [
+   5.037,
+   2.9,
+   -1.254
+  ],
+  "lightpos": [
+   5.037,
+   2.65,
+   -1.254
+  ],
+  "lightdir": [
+   -0.427,
+   -0.9,
+   -0.087
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_07"
+ },
+ {
+  "n": 8,
+  "node": "LGT_08_Amaran_T4c",
+  "model": "Amaran T4c",
+  "key": "T4c",
+  "name": "Amaran T4c",
+  "description": "Lightweight 4-foot full-color RGBWW LED tube light (40 W, 2,500-7,500 K, CRI 95+, TLCI 98+) with battery operation and multiple mounting options. Used as a colored accent and rim light.",
+  "role": "Left back - Colored accent tube (45° grid)",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/amaran_T4c_b75ebd91-f8b4-42ec-abb1-e3bb982b10e4.png?v=1795074103",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-t4c",
+  "note": "",
+  "pos": [
+   0.979,
+   3.0,
+   -3.211
+  ],
+  "lightpos": [
+   0.979,
+   2.75,
+   -3.211
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": true,
+  "color": "#c8e0ff",
+  "emat": "LAMPEM_08"
+ },
+ {
+  "n": 9,
+  "node": "LGT_09_Amaran_T4c",
+  "model": "Amaran T4c",
+  "key": "T4c",
+  "name": "Amaran T4c",
+  "description": "Lightweight 4-foot full-color RGBWW LED tube light (40 W, 2,500-7,500 K, CRI 95+, TLCI 98+) with battery operation and multiple mounting options. Used as a colored accent and rim light.",
+  "role": "Right back - Colored accent tube (45° grid)",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/amaran_T4c_b75ebd91-f8b4-42ec-abb1-e3bb982b10e4.png?v=1795074103",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-t4c",
+  "note": "",
+  "pos": [
+   4.973,
+   3.0,
+   -3.211
+  ],
+  "lightpos": [
+   4.973,
+   2.75,
+   -3.211
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": true,
+  "color": "#c8e0ff",
+  "emat": "LAMPEM_09"
+ },
+ {
+  "n": 10,
+  "node": "LGT_10_Amaran_T4c",
+  "model": "Amaran T4c",
+  "key": "T4c",
+  "name": "Amaran T4c",
+  "description": "Lightweight 4-foot full-color RGBWW LED tube light (40 W, 2,500-7,500 K, CRI 95+, TLCI 98+) with battery operation and multiple mounting options. Used as a colored accent and rim light.",
+  "role": "Left middle - Colored accent tube (45° grid)",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/amaran_T4c_b75ebd91-f8b4-42ec-abb1-e3bb982b10e4.png?v=1795074103",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-t4c",
+  "note": "",
+  "pos": [
+   0.449,
+   2.9,
+   -2.184
+  ],
+  "lightpos": [
+   0.449,
+   2.65,
+   -2.184
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": true,
+  "color": "#c8e0ff",
+  "emat": "LAMPEM_10"
+ },
+ {
+  "n": 11,
+  "node": "LGT_11_Amaran_T4c",
+  "model": "Amaran T4c",
+  "key": "T4c",
+  "name": "Amaran T4c",
+  "description": "Lightweight 4-foot full-color RGBWW LED tube light (40 W, 2,500-7,500 K, CRI 95+, TLCI 98+) with battery operation and multiple mounting options. Used as a colored accent and rim light.",
+  "role": "Left middle - Colored accent tube (45° grid)",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/amaran_T4c_b75ebd91-f8b4-42ec-abb1-e3bb982b10e4.png?v=1795074103",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-t4c",
+  "note": "",
+  "pos": [
+   1.684,
+   2.9,
+   -2.168
+  ],
+  "lightpos": [
+   1.684,
+   2.65,
+   -2.168
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": true,
+  "color": "#c8e0ff",
+  "emat": "LAMPEM_11"
+ },
+ {
+  "n": 12,
+  "node": "LGT_12_Amaran_T4c",
+  "model": "Amaran T4c",
+  "key": "T4c",
+  "name": "Amaran T4c",
+  "description": "Lightweight 4-foot full-color RGBWW LED tube light (40 W, 2,500-7,500 K, CRI 95+, TLCI 98+) with battery operation and multiple mounting options. Used as a colored accent and rim light.",
+  "role": "Right middle - Colored accent tube (45° grid)",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/amaran_T4c_b75ebd91-f8b4-42ec-abb1-e3bb982b10e4.png?v=1795074103",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-t4c",
+  "note": "",
+  "pos": [
+   4.267,
+   2.9,
+   -2.168
+  ],
+  "lightpos": [
+   4.267,
+   2.65,
+   -2.168
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": true,
+  "color": "#c8e0ff",
+  "emat": "LAMPEM_12"
+ },
+ {
+  "n": 13,
+  "node": "LGT_13_Amaran_T4c",
+  "model": "Amaran T4c",
+  "key": "T4c",
+  "name": "Amaran T4c",
+  "description": "Lightweight 4-foot full-color RGBWW LED tube light (40 W, 2,500-7,500 K, CRI 95+, TLCI 98+) with battery operation and multiple mounting options. Used as a colored accent and rim light.",
+  "role": "Right middle - Colored accent tube (45° grid)",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/amaran_T4c_b75ebd91-f8b4-42ec-abb1-e3bb982b10e4.png?v=1795074103",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://amarancreators.com/pages/amaran-t4c",
+  "note": "",
+  "pos": [
+   5.503,
+   2.9,
+   -2.168
+  ],
+  "lightpos": [
+   5.503,
+   2.65,
+   -2.168
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": true,
+  "color": "#c8e0ff",
+  "emat": "LAMPEM_13"
+ },
+ {
+  "n": 14,
+  "node": "LGT_14_Amaran_F24x",
+  "model": "Amaran F24x",
+  "key": "F24x",
+  "name": "Amaran F24x (flexible LED mat)",
+  "description": "Flexible LED fabric mat with a grid, used as a soft front fill from the left and right of the camera position.",
+  "role": "Left front - Soft front fill",
+  "photo": "",
+  "photo_credit": "Illustration from the studio lighting plan",
+  "link": "https://amarancreators.com/pages/amaran-f22x",
+  "note": "The name 'F24x' could not be found in Amaran's catalogue (closest: F22x 2'x2' and F21x 2'x1'). Please confirm the exact model.",
+  "pos": [
+   1.412,
+   2.8,
+   -0.837
+  ],
+  "lightpos": [
+   1.412,
+   2.55,
+   -0.837
+  ],
+  "lightdir": [
+   0.665,
+   -0.566,
+   -0.487
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_14"
+ },
+ {
+  "n": 15,
+  "node": "LGT_15_Amaran_F24x",
+  "model": "Amaran F24x",
+  "key": "F24x",
+  "name": "Amaran F24x (flexible LED mat)",
+  "description": "Flexible LED fabric mat with a grid, used as a soft front fill from the left and right of the camera position.",
+  "role": "Right front - Soft front fill",
+  "photo": "",
+  "photo_credit": "Illustration from the studio lighting plan",
+  "link": "https://amarancreators.com/pages/amaran-f22x",
+  "note": "The name 'F24x' could not be found in Amaran's catalogue (closest: F22x 2'x2' and F21x 2'x1'). Please confirm the exact model.",
+  "pos": [
+   4.251,
+   2.8,
+   -0.837
+  ],
+  "lightpos": [
+   4.251,
+   2.55,
+   -0.837
+  ],
+  "lightdir": [
+   -0.575,
+   -0.62,
+   -0.534
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_15"
+ },
+ {
+  "n": 16,
+  "node": "LGT_16_Amaran_F22x",
+  "model": "Amaran F22x",
+  "key": "F22x",
+  "name": "Amaran F22x",
+  "description": "2'x2' ultra-light bi-color flexible LED mat (up to 200 W, 2,500-7,500 K, CRI 95+, TLCI 98+, 7,510 lux at 1 m). Hung above the set in a soft cover as a large overhead source.",
+  "role": "Center middle - Overhead soft source",
+  "photo": "https://cdn.shopify.com/s/files/1/0862/5432/1947/files/F22x_ff9a33af-975c-43aa-8aa7-3167947fdf7e.png?v=1795074175",
+  "photo_credit": "Photo: amarancreators.com",
+  "link": "https://www.amarancreators.com/pages/amaran-f22x",
+  "note": "",
+  "pos": [
+   2.984,
+   3.0,
+   -2.12
+  ],
+  "lightpos": [
+   2.984,
+   2.75,
+   -2.12
+  ],
+  "lightdir": [
+   0.0,
+   -1.0,
+   -0.0
+  ],
+  "colorable": false,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_16"
+ },
+ {
+  "n": 17,
+  "node": "LGT_17_Amaran_P300c",
+  "model": "Amaran P300c",
+  "key": "P300c",
+  "name": "Aputure Nova P300c",
+  "description": "300 W RGBWW LED soft panel (2,000-10,000 K, CRI/TLCI 95+, 9,000 lux at 1 m, 120 degree beam) with barn doors, used as a frontal key light. Control via on-board, Sidus Mesh or 5-pin DMX512.",
+  "role": "Center front - Frontal key light",
+  "photo": "https://cdn.shopify.com/s/files/1/1343/1935/files/NOVAP300c-2_9862608c-9182-459b-aabd-dbd48558fa10.png?v=1699441297",
+  "photo_credit": "Photo: aputure.com",
+  "link": "https://aputure.com/nova-p300c-us",
+  "note": "Discontinued; superseded by the Nova 1x1.",
+  "pos": [
+   2.984,
+   2.85,
+   -0.516
+  ],
+  "lightpos": [
+   2.984,
+   2.6,
+   -0.516
+  ],
+  "lightdir": [
+   0.007,
+   -0.639,
+   -0.769
+  ],
+  "colorable": true,
+  "color": "#fff2e0",
+  "emat": "LAMPEM_17"
+ }
+]
