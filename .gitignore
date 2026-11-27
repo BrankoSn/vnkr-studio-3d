@@ -4,3 +4,6 @@
 textures/_orig/
 # lokale versie met die foto's; de publieke versie staat in docs/
 web/index.html
+
+# zip voor Peter (lokaal)
+share/

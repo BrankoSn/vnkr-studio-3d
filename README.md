@@ -5,6 +5,7 @@
 **Live viewer:** https://brankosn.github.io/vnkr-studio-3d/
 
 - `docs/index.html`: the viewer (self-contained, three.js from a CDN). This is what GitHub Pages serves. Works on desktop and on phones (3D on top, panel below, "Full 3D" button). Every light can be switched on/off (per light, per group or all at once); the T4c tubes and the P300c have an RGB colour picker.
+- `guides/`: how it was built, lessons and problems, recipe for another space, and how to embed it on a website. Start with `guides/HOW-IT-WAS-BUILT.md`.
 - `blend/`: Blender files (`studio_v1.blend` whole studio, `studio_v2.blend` box + lights, `studio_v2_web_gordijnen.blend` web version with sets and animated curtains).
 - `web/studio.glb`, `web/hotspots.json`: the model and the light data used by the viewer.
 - `scripts/`: everything to rebuild the model, textures and viewer.
