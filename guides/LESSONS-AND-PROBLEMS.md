@@ -37,7 +37,7 @@ Read this before changing anything. Roughly chronological.
 - Axis conversion Blender → glTF: (x, y, z) → (x, z, -y). Applied manually for hotspots.
 
 ## Viewer / UX decisions
-- **Lamp switching must not change the room lighting by default.** First version dimmed the whole studio when lamps were off and made it too bright when on. Now the default look is the neutral lighting from before; the button `Lighting: default / studio` (`LIGHTING` flag in `make_viewer.py`) enables the dynamic mode (environment intensity scales with lamps on, spotlights active). Lamp on/off and RGB always change the fixture glow.
+- **Lamp switching must not change the room lighting by default.** First version dimmed the whole studio when lamps were off and made it too bright when on. Now there is one button: `Change lighting` / `Default lighting` (`setCustom()` and the `LIGHTING` flag in `make_viewer.py`). Default = neutral lighting, all lamps on, no switches visible. Custom mode shows per-lamp switch, brightness slider (0 to 150 %), RGB for tubes/P300c, group switches and an all-on/off button, and lets the lamps light or darken the room (environment intensity follows the average brightness, spotlights active). Going back to default resets every lamp (on, 100 %, original colour).
 - Camera stays still when selecting a different lamp (a fly-to was removed on request).
 - Light list groups are collapsed by default and open when a lamp in the group is selected; headers have a group switch.
 - "Set examples" as sidebar tabs was kept after the user tried a stacked sidebar layout and preferred the tabs.

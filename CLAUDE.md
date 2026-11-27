@@ -1,6 +1,6 @@
 # studio-3d (VNKR Studio 3D + webkijker)
 
-**Doel:** 3D-model van Branko's studio (Blender 5.3) + een deelbare webkijker met genummerde lampen, gordijnen, tapijt, diffusiepaneel, zes set-voorbeelden en aan/uit + RGB per lamp.
+**Doel:** 3D-model van Branko's studio (Blender 5.3) + een deelbare webkijker met genummerde lampen, gordijnen, tapijt, diffusiepaneel, zes set-voorbeelden en lampbediening (knop "Change lighting": aan/uit, helderheid, RGB per lamp; standaard neutraal licht en alles aan).
 **Status (27/11/2026): klaar en live.** Link: https://brankosn.github.io/vnkr-studio-3d/ · repo: https://github.com/BrankoSn/vnkr-studio-3d (openbaar, 1 commit, geschiedenis bewust gewist).
 
 ## Lees eerst (in `guides/`)

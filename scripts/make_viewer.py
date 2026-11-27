@@ -78,6 +78,8 @@ input[type=color]{width:38px;height:30px;border:0;padding:0;background:none;curs
 .rgb{margin:6px 0 10px}.rgb label{font-size:12px;font-weight:600;display:block;margin-bottom:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 1px #0003}
 .pin.off{background:#9aa3b5;opacity:.85}
+#app:not(.custom) .pw,#app:not(.custom) .lampctl,#app:not(.custom) .rgb,#app:not(.custom) #alllights{display:none}
+#app.custom .hint{display:none}.hint{font-size:12px;color:var(--muted);background:#f3f6fd;border-radius:10px;padding:8px 10px;margin-top:10px}
 [hidden]{display:none!important}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 14px Inter,system-ui,sans-serif;color:var(--muted);pointer-events:none;z-index:4}
 .fsbtn{display:none}
@@ -93,7 +95,7 @@ input[type=color]{width:38px;height:30px;border:0;padding:0;background:none;curs
  .tabs{position:sticky;top:-14px;z-index:3}
  .fsbtn{display:block;position:absolute;top:10px;right:10px;z-index:5}
 }
-</style></head><body><div id="app"><div id="stage"><div id="loading">Loading 3D studio&hellip;</div><button id="fs" class="alt fsbtn" aria-label="Toggle full screen 3D">Full 3D</button><div id="bar"><button id="curt">Open curtains</button><button id="carpet" class="off">Black carpet: off</button><button id="diff" class="off">Diffusion panel: off</button><button id="alllights">All lights: on</button><button id="mode" class="off">Lighting: default</button><button id="reset" class="alt">Reset camera</button></div></div>
+</style></head><body><div id="app"><div id="stage"><div id="loading">Loading 3D studio&hellip;</div><button id="fs" class="alt fsbtn" aria-label="Toggle full screen 3D">Full 3D</button><div id="bar"><button id="curt">Open curtains</button><button id="carpet" class="off">Black carpet: off</button><button id="diff" class="off">Diffusion panel: off</button><button id="mode" class="off">Change lighting</button><button id="alllights">All lights: on</button><button id="reset" class="alt">Reset camera</button></div></div>
 <aside id="side"><h1>VNKR Studio</h1><div class="tabs"><button class="tab on" data-t="lights">Lights</button><button class="tab" data-t="sets">Set examples</button></div>
 <div id="pane-lights"><div class="sub">Pick a light from the menu or click a number in the 3D studio.</div>
 <div class="pickrow"><button class="step" id="prev" aria-label="Previous light">&#8592;</button><select id="pick" aria-label="Select a light"></select><button class="step" id="next" aria-label="Next light">&#8594;</button></div>
@@ -115,25 +117,28 @@ const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(4,9,6);scene
 const cam=new THREE.PerspectiveCamera(38,1,.1,100);
 const HOME={pos:new THREE.Vector3(10.5,6.6,7.2),tgt:new THREE.Vector3(3,1.3,-1.6)};cam.position.copy(HOME.pos);
 const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.target.copy(HOME.tgt);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=2;ctl.maxDistance=22;
-let LIGHTING=false;const LS={};HOT.forEach(h=>LS[h.n]={on:true,color:h.color});const lampMats={},lampLights={},REAL=innerWidth>=800;
+let LIGHTING=false;const LS={};HOT.forEach(h=>LS[h.n]={on:true,color:h.color,b:1});const lampMats={},lampLights={},REAL=innerWidth>=800;
 const envMats=[];let envBase=1;
 function lampColor(h){return h.colorable?LS[h.n].color:null}
-function applyLamp(n){const h=HOT.find(x=>x.n===n),st=LS[n];(lampMats[n]||[]).forEach(m=>{const o=m.userData.orig;if(st.on){m.emissive.copy(h.colorable?new THREE.Color(st.color).convertSRGBToLinear():o);m.emissiveIntensity=h.colorable?1.5:o.i}else{m.emissive.setRGB(0,0,0);m.emissiveIntensity=0}m.needsUpdate=true});
-  const L=lampLights[n];if(L){L.visible=st.on&&LIGHTING;if(h.colorable)L.color.set(st.color)}
+function applyLamp(n){const h=HOT.find(x=>x.n===n),st=LS[n],k=st.on?st.b:0;(lampMats[n]||[]).forEach(m=>{const o=m.userData.orig;if(k>0){m.emissive.copy(h.colorable?new THREE.Color(st.color).convertSRGBToLinear():o);m.emissiveIntensity=(h.colorable?1.5:o.i)*Math.min(1.5,k)}else{m.emissive.setRGB(0,0,0);m.emissiveIntensity=0}m.needsUpdate=true});
+  const L=lampLights[n];if(L){L.visible=k>0&&LIGHTING;L.intensity=(L.userData.base||1)*k;if(h.colorable)L.color.set(st.color)}
   const pin=pins.find(p=>p.h.n===n);if(pin)pin.e.classList.toggle('off',!st.on);
   document.querySelectorAll('.pw[data-n="'+n+'"]').forEach(b=>{b.classList.toggle('on',st.on);b.setAttribute('aria-pressed',st.on)});
+  document.querySelectorAll('.br[data-n="'+n+'"]').forEach(r=>{r.value=Math.round(st.b*100);const o=document.getElementById('brv');if(o&&r.dataset.main)o.textContent=Math.round(st.b*100)+'%'});
   document.querySelectorAll('.dot[data-n="'+n+'"]').forEach(d=>d.style.background=st.on?st.color:'#bbb');updateMood()}
-function updateMood(){const on=HOT.filter(h=>LS[h.n].on).length,f=LIGHTING?0.42+0.58*(on/HOT.length):1;envMats.forEach(m=>m.envMapIntensity=f);sun.intensity=.55*f;
+function updateMood(){const on=HOT.filter(h=>LS[h.n].on).length,avg=HOT.reduce((t,h)=>t+(LS[h.n].on?Math.min(1,LS[h.n].b):0),0)/HOT.length,f=LIGHTING?0.42+0.58*avg:1;envMats.forEach(m=>m.envMapIntensity=f);sun.intensity=.55*f;
   const b=document.getElementById('alllights');b.textContent='All lights: '+(on===HOT.length?'on':on===0?'off':on+' on');b.className=on?'':'off';
   document.querySelectorAll('.sec').forEach(hd=>{const m=hd.dataset.m;if(!m)return;const arr=groups[m];const a=arr.every(h=>LS[h.n].on);const pw=hd.querySelector('.pw');if(pw)pw.classList.toggle('on',a)})}
-function setLamp(n,on){LS[n].on=on;applyLamp(n)}
+function setLamp(n,on){LS[n].on=on;if(on&&LS[n].b<=0)LS[n].b=1;applyLamp(n)}
+function setBright(n,v){LS[n].b=v;LS[n].on=v>0;applyLamp(n)}
+function resetLighting(){HOT.forEach(h=>{LS[h.n].on=true;LS[h.n].b=1;LS[h.n].color=h.color;applyLamp(h.n)});const ci=document.getElementById('lampcol');if(ci){const h=HOT.find(x=>x.n===+document.getElementById('pick').value);if(h)ci.value=h.color}}
 function setColorLamp(n,hex){LS[n].color=hex;LS[n].on=true;applyLamp(n)}
 let mixer,actions=[],open=false,carpetObj=null,diffObj=null,model=null;const mats={},setRoots={},backCurt=[];let washOn=false;const SETS=__SETS__;
 new THREE.GLTFLoader().parse(Uint8Array.from(atob(GLB.split(',')[1]),c=>c.charCodeAt(0)).buffer,'',g=>{
   model=g.scene;scene.add(model);const ld=document.getElementById('loading');if(ld)ld.remove();carpetObj=model.getObjectByName('FLOOR_carpet_black');if(carpetObj)carpetObj.visible=false;diffObj=model.getObjectByName('DIFFUSION_panel');if(diffObj)diffObj.visible=false;
   model.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{mats[m.name]=m;if(m.name==='diffusion_fabric'){m.transparent=true;m.depthWrite=false;m.side=THREE.DoubleSide}})});
   model.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m.isMeshStandardMaterial&&envMats.indexOf(m)<0)envMats.push(m);const mm=/^LAMPEM_(\d+)/.exec(m.name);if(mm){const n=+mm[1];if(!m.userData.orig){m.userData.orig=m.emissive.clone();m.userData.orig.i=m.emissiveIntensity;(lampMats[n]=lampMats[n]||[]).push(m)}}})});
-  if(REAL)HOT.forEach(h=>{const L=new THREE.SpotLight(0xfff1dd,h.colorable?1.0:0.6,9,h.model==='Amaran T4c'?1.25:0.85,0.7,1.6);L.position.set(...h.lightpos);const tgt=new THREE.Object3D();tgt.position.set(h.lightpos[0]+h.lightdir[0]*3,h.lightpos[1]+h.lightdir[1]*3,h.lightpos[2]+h.lightdir[2]*3);scene.add(tgt);L.target=tgt;if(h.colorable)L.color.set(h.color);scene.add(L);lampLights[h.n]=L});
+  if(REAL)HOT.forEach(h=>{const L=new THREE.SpotLight(0xfff1dd,h.colorable?1.0:0.6,9,h.model==='Amaran T4c'?1.25:0.85,0.7,1.6);L.position.set(...h.lightpos);const tgt=new THREE.Object3D();tgt.position.set(h.lightpos[0]+h.lightdir[0]*3,h.lightpos[1]+h.lightdir[1]*3,h.lightpos[2]+h.lightdir[2]*3);scene.add(tgt);L.target=tgt;L.userData.base=L.intensity;if(h.colorable)L.color.set(h.color);scene.add(L);lampLights[h.n]=L});
   HOT.forEach(h=>applyLamp(h.n));
   ['CURTAIN_left_back','CURTAIN_right_back','CURTAIN_rail_back_L','CURTAIN_rail_back_R'].forEach(n=>{const o=model.getObjectByName(n);if(o)backCurt.push(o)});
   SETS.forEach(s=>{const r=model.getObjectByName('SET_'+s.key);if(r){r.visible=false;setRoots[s.key]=r}});
@@ -148,7 +153,8 @@ function setDiff(v){if(!diffObj)return;diffObj.visible=v;const b=document.getEle
 function setBackCurt(v){backCurt.forEach(o=>o.visible=v)}
 function setCurtains(v){if(v!==open&&actions.length)toggleCurtains();updateWash()}
 document.getElementById('carpet').onclick=()=>setCarpet(!(carpetObj&&carpetObj.visible));
-document.getElementById('mode').onclick=e=>{LIGHTING=!LIGHTING;e.target.textContent='Lighting: '+(LIGHTING?'studio':'default');e.target.className=LIGHTING?'':'off';HOT.forEach(h=>applyLamp(h.n))};
+function setCustom(v){LIGHTING=v;document.getElementById('app').classList.toggle('custom',v);const m=document.getElementById('mode');m.textContent=v?'Default lighting':'Change lighting';m.className=v?'':'off';if(!v)resetLighting();else HOT.forEach(h=>applyLamp(h.n))}
+document.getElementById('mode').onclick=()=>setCustom(!LIGHTING);
 document.getElementById('alllights').onclick=()=>{const nx=!HOT.every(h=>LS[h.n].on);HOT.forEach(h=>setLamp(h.n,nx))};
 document.getElementById('diff').onclick=()=>setDiff(!(diffObj&&diffObj.visible));
 function homePos(){const a=cam.aspect,k=a<1.3?Math.min(1.5,1+0.5*(1.3/a-1)):1;return HOME.tgt.clone().add(HOME.pos.clone().sub(HOME.tgt).multiplyScalar(k))}
@@ -182,9 +188,9 @@ function select(n,fly=true){const h=HOT.find(x=>x.n===n);pins.forEach(p=>p.e.cla
   setGlow(h);
   const img=h.photo?'<img class="ph" src="'+h.photo+'" alt="'+h.name+'" onerror="this.onerror=null;this.src=FB[\''+h.key+'\']">':'<img class="ph" src="'+FB[h.key]+'" alt="'+h.name+'">';
   document.getElementById('detail').innerHTML=img+'<div class="cr">'+h.photo_credit+'</div><span class="no">'+h.n+'</span><h2>'+h.name+'</h2><p>'+h.description+'</p>'+(h.note?'<div class="note">'+h.note+'</div><br>':'')+'<a href="'+h.link+'" target="_blank" rel="noopener">Official product page &#8599;</a>'+lampCtl(h);bindLampCtl(h)}
-function lampCtl(h){let t='<div class="lampctl"><b>Light #'+h.n+'</b><button class="pw'+(LS[h.n].on?' on':'')+'" data-n="'+h.n+'" data-main="1" aria-label="Turn light '+h.n+' on or off" aria-pressed="'+LS[h.n].on+'"></button></div>';
-  if(h.colorable)t+='<div class="rgb"><label>RGB colour</label><div class="sw"><input type="color" id="lampcol" value="'+LS[h.n].color+'" aria-label="Light colour">'+['#ffffff','#ff2a2a','#ff8a1f','#ffd21f','#2fd36a','#1fd2d2','#2a6bff','#8a2aff','#ff3fa8'].map(x=>'<button data-c="'+x+'" style="background:'+x+'" aria-label="'+x+'"></button>').join('')+'</div></div>';return t}
-function bindLampCtl(h){const d=document.getElementById('detail');d.querySelector('.pw[data-main]').onclick=()=>setLamp(h.n,!LS[h.n].on);const ci=document.getElementById('lampcol');if(ci){ci.oninput=()=>setColorLamp(h.n,ci.value);d.querySelectorAll('.rgb .sw button').forEach(b=>b.onclick=()=>{ci.value=b.dataset.c;setColorLamp(h.n,b.dataset.c)})}}
+function lampCtl(h){const st=LS[h.n];let t='<div class="hint">Press <b>Change lighting</b> to switch this light, set its brightness'+(h.colorable?' and RGB colour':'')+'.</div><div class="lampctl"><b>Light #'+h.n+'</b><button class="pw'+(st.on?' on':'')+'" data-n="'+h.n+'" data-main="1" aria-label="Turn light '+h.n+' on or off" aria-pressed="'+st.on+'"></button></div><div class="rgb"><label>Brightness <span id="brv">'+Math.round(st.b*100)+'%</span></label><input type="range" class="br" data-n="'+h.n+'" data-main="1" min="0" max="150" step="5" value="'+Math.round(st.b*100)+'" aria-label="Brightness of light '+h.n+'" style="width:100%"></div>';
+  if(h.colorable)t+='<div class="rgb"><label>RGB colour</label><div class="sw"><input type="color" id="lampcol" value="'+st.color+'" aria-label="Light colour">'+['#ffffff','#ff2a2a','#ff8a1f','#ffd21f','#2fd36a','#1fd2d2','#2a6bff','#8a2aff','#ff3fa8'].map(x=>'<button data-c="'+x+'" style="background:'+x+'" aria-label="'+x+'"></button>').join('')+'</div></div>';return t}
+function bindLampCtl(h){const d=document.getElementById('detail');d.querySelector('.pw[data-main]').onclick=()=>setLamp(h.n,!LS[h.n].on);d.querySelector('.br[data-main]').oninput=e=>setBright(h.n,e.target.value/100);const ci=document.getElementById('lampcol');if(ci){ci.oninput=()=>setColorLamp(h.n,ci.value);d.querySelectorAll('.rgb .sw button').forEach(b=>b.onclick=()=>{ci.value=b.dataset.c;setColorLamp(h.n,b.dataset.c)})}}
 // ---- tabs, sets ----
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.getElementById('pane-lights').hidden=t.dataset.t!=='lights';document.getElementById('pane-sets').hidden=t.dataset.t!=='sets'});
 const lb=document.getElementById('lb');lb.onclick=()=>lb.style.display='none';
